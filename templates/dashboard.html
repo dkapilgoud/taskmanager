@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+    <p>Welcome, {{ username }} | <a href="/logout">Logout</a></p>
+
+    <h1>📚 Student Productivity Dashboard</h1>
+
+    <div class="stats">
+        <div class="card">Total: {{ total }}</div>
+        <div class="card">Completed: {{ completed }}</div>
+        <div class="card">Pending: {{ pending }}</div>
+        <div class="card overdue-card">Overdue: {{ overdue }}</div>
+        <div class="card">
+            Progress:
+            {{ ((completed / total) * 100) | round(1) if total > 0 else 0 }}%
+        </div>
+    </div>
+
+    <div class="chart-container">
+    <canvas id="taskChart"></canvas>
+</div>
+
+    <h2>Add Task</h2>
+    <form action="/add" method="POST">
+        <input type="text" name="title" placeholder="Task Title" required>
+        <input type="text" name="description" placeholder="Description">
+        <input type="date" name="deadline" required>
+
+        <select name="priority" required>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+
+        <button type="submit">Add Task</button>
+    </form>
+
+    <h2>Task List</h2>
+    <ul class="task-list">
+        {% if tasks %}
+            {% for task in tasks %}
+            <li class="
+                {% if task['completed'] == 1 %}completed
+                {% elif task['deadline'] < today %}overdue
+                {% endif %}
+            ">
+                <strong>{{ task['title'] }}</strong>
+                - {{ task['description'] }}
+                (Due: {{ task['deadline'] }})
+
+                <span class="priority {{ task['priority']|lower }}">
+                    {{ task['priority'] }}
+                </span>
+
+                {% if task['completed'] == 0 %}
+                <form action="/complete/{{ task['id'] }}" method="POST" style="display:inline;">
+                    <button type="submit">✔ Complete</button>
+                </form>
+                {% endif %}
+
+                <form action="/delete/{{ task['id'] }}" method="POST"
+                      style="display:inline;"
+                      onsubmit="return confirm('Delete this task?');">
+                    <button type="submit">❌ Delete</button>
+                </form>
+            </li>
+            {% endfor %}
+        {% else %}
+            <li>No tasks yet.</li>
+        {% endif %}
+    </ul>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const ctx = document.getElementById("taskChart");
+
+    new Chart(ctx, {
+        type: "doughnut",
+        data: {
+            labels: ["Completed", "Pending", "Overdue"],
+            datasets: [{
+                data: [
+                    {{ completed }},
+                    {{ pending }},
+                    {{ overdue }}
+                ],
+                backgroundColor: ["#4CAF50", "#FFC107", "#F44336"]
+            }]
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

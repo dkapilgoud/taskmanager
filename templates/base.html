@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    {% if session.username %}
+    <div style="text-align:right; padding:15px; color:white; font-weight:600;">
+        👋 Welcome, {{ session.username }} |
+        <a href="/logout" style="color:#ffd633;">Logout</a>
+    </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+</body>
+</html>

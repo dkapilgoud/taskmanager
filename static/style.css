@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ===== Stable Background ===== */
+body {
+    background-color: #879be2;   /* Stable soft grey-blue */
+    color: #0a1826;
+    min-height: 100vh;
+}
+
+/* ===== Container ===== */
+.container {
+    width: 85%;
+    margin: 40px auto;
+}
+
+/* ===== Header ===== */
+h1 {
+    text-align: center;
+    font-size: 2.4rem;
+    margin-bottom: 30px;
+}
+
+/* ===== Welcome Bar ===== */
+.welcome-bar {
+    text-align: right;
+    padding: 15px 40px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* ===== Stats Cards ===== */
+.stats {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.card {
+    flex: 1;
+    min-width: 150px;
+    padding: 18px;
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.overdue-card {
+    background: #fdecea;
+    color: #c0392b;
+}
+
+/* ===== Chart Box ===== */
+.chart-container {
+    width: 420px;
+    margin: 30px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+/* ===== Forms ===== */
+form {
+    margin: 20px 0 40px;
+}
+
+form input,
+form select {
+    padding: 10px;
+    margin: 6px;
+    border-radius: 8px;
+    border: 1px solid #dcdcdc;
+    outline: none;
+}
+
+form input:focus,
+form select:focus {
+    border-color: #5c6ac4;
+}
+
+/* ===== General Button Style ===== */
+button {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.25s ease;
+}
+
+/* ===== Add Task Button (Primary) ===== */
+form button {
+    background-color: #5c6ac4;  /* Indigo */
+    color: white;
+}
+
+form button:hover {
+    background-color: #3f51b5;
+}
+
+/* ===== Complete Button ===== */
+.complete-btn {
+    background-color: #2ecc71;  /* Emerald */
+    color: white;
+}
+
+.complete-btn:hover {
+    background-color: #27ae60;
+}
+
+/* ===== Delete Button ===== */
+.delete-btn {
+    background-color: #e74c3c;  /* Red */
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b;
+}
+
+/* ===== Task List ===== */
+.task-list {
+    list-style: none;
+    padding: 0;
+}
+
+.task-list li {
+    background: white;
+    margin: 10px 0;
+    padding: 14px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+
+.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.overdue {
+    border-left: 4px solid #e74c3c;
+}
+
+/* ===== Priority Colors ===== */
+.priority.high { color: #e74c3c; font-weight: 600; }
+.priority.medium { color: #f39c12; font-weight: 600; }
+.priority.low { color: #27ae60; font-weight: 600; }
+
+/* ===== Auth Page ===== */
+.auth-container {
+    width: 350px;
+    margin: 120px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    text-align: center;
+}
